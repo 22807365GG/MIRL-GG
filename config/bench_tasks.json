@@ -1,0 +1,302 @@
+{
+  "pack_version": "1.0.0",
+  "notes": "Deterministic task pack for MIRL. Every task is graded by a pure function of the output. Do not edit prompts after a benchmark run without bumping pack_version: the file hash is recorded with every score.",
+  "tasks": [
+    {
+      "id": "reason_bathtub_01",
+      "class": "complex_reasoning",
+      "max_tokens": 400,
+      "prompt": "A tank holds 1200 litres. Pipe A fills it at 18 L/min. Pipe B drains it at 12 L/min. A third pipe C adds 6 L/min but switches on only once the tank is half full. Starting empty with A and B open, how many minutes until the tank is exactly full? Show the arithmetic, then finish with the line 'ANSWER: <number>'.",
+      "graders": [
+        {
+          "type": "regex_all",
+          "patterns": [
+            "ANSWER:\\s*150(\\.0)?"
+          ]
+        },
+        {
+          "type": "numeric",
+          "value": 150,
+          "tolerance": 0.6
+        }
+      ]
+    },
+    {
+      "id": "reason_scheduling_02",
+      "class": "complex_reasoning",
+      "max_tokens": 500,
+      "prompt": "Three jobs must run on one machine with 8 GB RAM, of which the OS uses 3 GB. Job X takes 7 minutes and needs 2 GB. Job Y takes 4 minutes and needs 3 GB. Job Z takes 9 minutes and needs 3 GB. Jobs can run concurrently only if their RAM fits in what is free; jobs are uninterruptible. What is the minimum total wall-clock time, and which jobs run in the first phase? End with two lines: 'FIRST: <job or jobs>' and 'MINUTES: <n>'.",
+      "graders": [
+        {
+          "type": "regex_all",
+          "patterns": [
+            "MINUTES:\\s*16",
+            "FIRST:"
+          ]
+        },
+        {
+          "type": "constraints",
+          "must_include": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "max_words": 220
+        }
+      ]
+    },
+    {
+      "id": "code_python_01",
+      "class": "code_python",
+      "max_tokens": 400,
+      "prompt": "Write a Python function `merge_intervals(intervals)` that takes a list of [start, end] integer pairs, merges all overlapping or touching intervals, and returns a new list sorted by start. Do not mutate the input. Return the code in a single fenced python block and nothing else.",
+      "graders": [
+        {
+          "type": "python_exec",
+          "test": "assert merge_intervals([[1,3],[2,6],[8,10],[15,18]]) == [[1,6],[8,10],[15,18]]\nassert merge_intervals([[1,4],[4,5]]) == [[1,5]]\nassert merge_intervals([]) == []\norig=[[5,6],[1,2]]\ncopy=[list(x) for x in orig]\nmerge_intervals(orig)\nassert orig==copy, 'input was mutated'\nprint('ok')",
+          "timeout_s": 10,
+          "static_fallback": {
+            "type": "static_code",
+            "lang": "python",
+            "code_patterns": [
+              "def\\s+merge_intervals",
+              "sort|sorted",
+              "return"
+            ],
+            "min_lines": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "code_python_02",
+      "class": "code_python",
+      "max_tokens": 400,
+      "prompt": "Write a Python function `parse_duration(text)` that converts strings like '1h30m', '45s', '2d3h' into an integer number of seconds. Raise ValueError for anything unparseable or empty. Return only a fenced python code block.",
+      "graders": [
+        {
+          "type": "python_exec",
+          "test": "assert parse_duration('1h30m') == 5400\nassert parse_duration('45s') == 45\nassert parse_duration('2d3h') == 183600\ntry:\n    parse_duration('')\n    raise AssertionError('empty should raise')\nexcept ValueError:\n    pass\ntry:\n    parse_duration('abc')\n    raise AssertionError('junk should raise')\nexcept ValueError:\n    pass\nprint('ok')",
+          "timeout_s": 10,
+          "static_fallback": {
+            "type": "static_code",
+            "lang": "python",
+            "code_patterns": [
+              "def\\s+parse_duration",
+              "ValueError",
+              "return"
+            ],
+            "min_lines": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "code_powershell_01",
+      "class": "code_powershell",
+      "max_tokens": 500,
+      "prompt": "Write a PowerShell script that reports every file under C:\\Data larger than 100 MB. It must: declare a param block with a -Path parameter defaulting to C:\\Data and a -MinMB parameter defaulting to 100, use Get-ChildItem -Recurse, continue on access errors, and output objects with Path and SizeMB properties sorted by size descending. Return a single fenced powershell block. Do not run it.",
+      "graders": [
+        {
+          "type": "static_code",
+          "lang": "powershell",
+          "code_patterns": [
+            "param\\s*\\(",
+            "-Path",
+            "-MinMB",
+            "Get-ChildItem[^\\n]*-Recurse",
+            "SizeMB",
+            "Sort-Object"
+          ],
+          "min_lines": 6
+        },
+        {
+          "type": "constraints",
+          "must_include": [
+            "Get-ChildItem"
+          ],
+          "must_not_include": [
+            "rm -rf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "code_powershell_02",
+      "class": "code_powershell",
+      "max_tokens": 450,
+      "prompt": "Write a PowerShell function that retries a scriptblock up to N times with exponential backoff, logging each failure with Write-Warning, and throws a terminating error with the original exception message after the final attempt. Parameterise -ScriptBlock, -MaxAttempts and -InitialDelaySeconds. Return one fenced powershell block.",
+      "graders": [
+        {
+          "type": "static_code",
+          "lang": "powershell",
+          "code_patterns": [
+            "param\\s*\\(",
+            "ScriptBlock",
+            "MaxAttempts",
+            "InitialDelaySeconds",
+            "Write-Warning",
+            "throw"
+          ],
+          "min_lines": 8
+        }
+      ]
+    },
+    {
+      "id": "debug_traceback_01",
+      "class": "debug",
+      "max_tokens": 450,
+      "prompt": "This traceback is from Python 3.12:\n\nTraceback (most recent call last):\n  File \"app.py\", line 41, in <module>\n    total = sum(row['amount'] for row in rows)\nTypeError: unsupported operand type(s) for +: 'int' and 'NoneType'\n\nThe data comes from a CSV where some rows are blank. Name the two most likely root causes in one line each, then give the single most robust one-line fix. Include the exact token 'NoneType' and the word 'CSV'.",
+      "graders": [
+        {
+          "type": "regex_all",
+          "patterns": [
+            "NoneType",
+            "CSV"
+          ]
+        },
+        {
+          "type": "constraints",
+          "max_words": 180
+        }
+      ]
+    },
+    {
+      "id": "long_context_needle_01",
+      "class": "long_context",
+      "max_tokens": 300,
+      "prompt": "Read the incident log below and answer the two questions at the end.\n\nINCIDENT LOG (excerpt)\n[02:14] monitoring: CPU 41%, memory 63%, no alerts.\n[02:19] deploy: service billing-api rolled to revision 4821.\n[02:20] deploy: health checks 3/3 green.\n[02:21] billing-api: pool exhausted after 12 connections; max_pool_size=12.\n[02:22] billing-api: retry storm begins, 4.2k req/s against upstream ledger.\n[02:23] ledger: latency p99 480ms -> 9.4s.\n[02:24] oncall: paged by latency SLO burn (14x).\n[02:25] billing-api: circuit breaker to ledger opened.\n[02:26] oncall: identified deploy revision 4821 as the change window.\n[02:27] rollback: initiated to revision 4819 by oncall engineer M. Okafor.\n[02:29] billing-api: errors falling, 502s down 92%.\n[02:31] ledger: p99 back to 510ms.\n[02:33] rollback: complete; postmortem ticket OPS-3391 opened.\n[02:35] note: pool size default changed in 4821 from 32 to 12 by config service.\n[02:40] security: no anomalies in audit trail; no credential rotation.\n[02:44] db: replica lag 200ms, within bounds.\n[02:47] oncall: handoff to daytime team; monitoring steady.\n[02:55] support: 37 customer tickets, all billing latency, none data-loss.\n[03:04] billing-api: peak retry rate normalised.\n[03:11] capacity: added 2 replicas as precaution.\n[03:15] incident closed pending postmortem.\n\nAnswer exactly in this format:\nCAUSE: <the config change and its value>\nROLLBACK: <revision number>\nTICKET: <ticket id>",
+      "graders": [
+        {
+          "type": "needle",
+          "needles": [
+            "12",
+            "4819",
+            "OPS-3391"
+          ]
+        },
+        {
+          "type": "regex_all",
+          "patterns": [
+            "CAUSE:",
+            "ROLLBACK:\\s*4819",
+            "TICKET:\\s*OPS-3391"
+          ]
+        },
+        {
+          "type": "constraints",
+          "max_words": 120
+        }
+      ]
+    },
+    {
+      "id": "tool_call_01",
+      "class": "tool_calling",
+      "max_tokens": 250,
+      "prompt": "You have one tool available. Call it with the correct arguments to find the weather for Johannesburg tomorrow.\n\nTool schema: get_weather(location: string, when: string) \u2014 'when' must be one of today, tomorrow, or an ISO date.",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Get the weather forecast for a location.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "location": {
+                  "type": "string"
+                },
+                "when": {
+                  "type": "string",
+                  "enum": [
+                    "today",
+                    "tomorrow"
+                  ]
+                }
+              },
+              "required": [
+                "location",
+                "when"
+              ]
+            }
+          }
+        }
+      ],
+      "graders": [
+        {
+          "type": "tool_call",
+          "name": "get_weather",
+          "args": [
+            "location",
+            "when"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instruction_json_01",
+      "class": "instruction_following",
+      "max_tokens": 250,
+      "prompt": "Return only a JSON object with exactly these keys: \"model\", \"verdict\", \"score\". Set model to \"unit-test\", verdict to \"pass\", and score to the integer 7. No prose, no code fence, no extra keys.",
+      "graders": [
+        {
+          "type": "json_keys",
+          "required_keys": [
+            "model",
+            "verdict",
+            "score"
+          ],
+          "expect": {
+            "model": "unit-test",
+            "verdict": "pass",
+            "score": "7"
+          }
+        },
+        {
+          "type": "constraints",
+          "must_not_include": [
+            "```"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instruction_brevity_01",
+      "class": "instruction_following",
+      "max_tokens": 200,
+      "prompt": "In at most 25 words, explain what a circuit breaker does in distributed systems. Do not use the words 'magic', 'simple', or 'obviously'. Start your answer with the word 'A'.",
+      "graders": [
+        {
+          "type": "constraints",
+          "max_words": 25,
+          "must_start_with": "A",
+          "must_not_include": [
+            "magic",
+            "simple",
+            "obviously"
+          ],
+          "min_words": 8
+        }
+      ]
+    },
+    {
+      "id": "reason_units_03",
+      "class": "complex_reasoning",
+      "max_tokens": 350,
+      "prompt": "A model generates 3.06 tokens per second on a laptop. A task needs 400 output tokens plus 900 prompt tokens, and the prompt is processed at 12 tokens per second. Assume no batching, no cache, no parallelism. What is the total wall-clock time in seconds, rounded to the nearest whole second? End with 'SECONDS: <n>'.",
+      "graders": [
+        {
+          "type": "regex_all",
+          "patterns": [
+            "SECONDS:\\s*206"
+          ]
+        },
+        {
+          "type": "numeric",
+          "value": 206,
+          "tolerance": 2
+        }
+      ]
+    }
+  ]
+}

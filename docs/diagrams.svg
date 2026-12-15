@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="820" viewBox="0 0 1060 820" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#41506b"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b23c3c"/>
+    </marker>
+    <style>
+      .box { fill:#ffffff; stroke:#41506b; stroke-width:1.4; rx:8; }
+      .grp { fill:#f4f6fa; stroke:#8d9bb5; stroke-width:1.2; rx:10; }
+      .title { font-size:15px; font-weight:600; fill:#1d2433; }
+      .sub { font-size:11.5px; fill:#3d4759; }
+      .tiny { font-size:10px; fill:#5b6577; }
+      .lbl { font-size:11px; fill:#41506b; }
+      .node { font-size:12px; font-weight:600; fill:#1d2433; }
+      .edge { stroke:#41506b; stroke-width:1.3; fill:none; marker-end:url(#arrow); }
+      .edge-red { stroke:#b23c3c; stroke-width:1.3; fill:none; marker-end:url(#arrowRed); stroke-dasharray:5 3; }
+      .accent { fill:#e8f0fe; stroke:#2f6fd0; }
+      .warn { fill:#fdf1e7; stroke:#c2703a; }
+      .local { fill:#eaf6ec; stroke:#3b8a4d; }
+    </style>
+  </defs>
+
+  <rect width="1060" height="820" fill="#fbfcfe"/>
+  <text x="24" y="34" font-size="19" font-weight="700" fill="#131a26">MIRL — component and data-flow view</text>
+  <text x="24" y="54" class="sub">Free-only model routing for Hermes + Ollama + OpenRouter · solid = request path · dashed red = never taken</text>
+
+  <!-- Hermes -->
+  <rect class="box" x="24" y="76" width="300" height="86" rx="8"/>
+  <text x="40" y="100" class="title">Hermes Agent CLI</text>
+  <text x="40" y="120" class="sub">provider: "custom" · base_url: 127.0.0.1:11435/v1</text>
+  <text x="40" y="137" class="sub">model: mirl:auto  (or an explicit :free id)</text>
+  <text x="40" y="153" class="tiny">launcher / bootstrap: untouched by MIRL</text>
+
+  <!-- MIRL group -->
+  <rect class="grp" x="24" y="186" width="660" height="470" rx="12"/>
+  <text x="40" y="210" class="title">MIRL process (Python 3.10+, stdlib only, ~90 MB RSS)</text>
+
+  <!-- proxy -->
+  <rect class="box accent" x="44" y="226" width="180" height="66"/>
+  <text x="58" y="250" class="node">proxy.py</text>
+  <text x="58" y="268" class="tiny">/v1/chat/completions</text>
+  <text x="58" y="282" class="tiny">/v1/models · /healthz</text>
+
+  <!-- classify -->
+  <rect class="box" x="252" y="226" width="150" height="66"/>
+  <text x="266" y="250" class="node">classify.py</text>
+  <text x="266" y="268" class="tiny">7 task classes</text>
+  <text x="266" y="282" class="tiny">0 requests spent</text>
+
+  <!-- router -->
+  <rect class="box" x="430" y="226" width="230" height="66"/>
+  <text x="444" y="250" class="node">router.py</text>
+  <text x="444" y="268" class="tiny">filters → utility sort → chain</text>
+  <text x="444" y="282" class="tiny">local pinned last</text>
+
+  <!-- failover -->
+  <rect class="box" x="430" y="316" width="230" height="66"/>
+  <text x="444" y="340" class="node">failover.py</text>
+  <text x="444" y="358" class="tiny">circuit breakers, attempt trail</text>
+  <text x="444" y="372" class="tiny">503 if everything fails</text>
+
+  <!-- adapters -->
+  <rect class="box" x="252" y="316" width="150" height="66"/>
+  <text x="266" y="340" class="node">providers/</text>
+  <text x="266" y="358" class="tiny">ollama.py</text>
+  <text x="266" y="372" class="tiny">openrouter.py</text>
+
+  <!-- eligibility -->
+  <rect class="box warn" x="44" y="316" width="180" height="66"/>
+  <text x="58" y="340" class="node">eligibility.py</text>
+  <text x="58" y="358" class="tiny">PRICE FIREWALL: FREE / PAID</text>
+  <text x="58" y="372" class="tiny">/ UNKNOWN → excluded</text>
+
+  <!-- discovery -->
+  <rect class="box" x="44" y="404" width="180" height="66"/>
+  <text x="58" y="428" class="node">discovery.py</text>
+  <text x="58" y="446" class="tiny">catalogue → firewall → DB</text>
+  <text x="58" y="460" class="tiny">deactivate vanished models</text>
+
+  <!-- health -->
+  <rect class="box" x="252" y="404" width="150" height="66"/>
+  <text x="266" y="428" class="node">health.py</text>
+  <text x="266" y="446" class="tiny">uptime telemetry (free)</text>
+  <text x="266" y="460" class="tiny">canary = 1 request</text>
+
+  <!-- quota -->
+  <rect class="box" x="430" y="404" width="230" height="66"/>
+  <text x="444" y="428" class="node">quota.py</text>
+  <text x="444" y="446" class="tiny">UTC-day ledger · routing reserve</text>
+  <text x="444" y="460" class="tiny">bench cap · per-minute pacing</text>
+
+  <!-- bench -->
+  <rect class="box" x="44" y="492" width="338" height="76"/>
+  <text x="58" y="516" class="node">bench/ — tasks · graders · runner · score</text>
+  <text x="58" y="534" class="tiny">12 deterministic tasks, hashed pack, temperature 0</text>
+  <text x="58" y="549" class="tiny">no LLM judge · resumable by (run, model, task, repeat)</text>
+  <text x="58" y="563" class="tiny">shrunk quality + reliability + latency + UCB − provisional</text>
+
+  <!-- registry -->
+  <rect class="box" x="430" y="492" width="230" height="76"/>
+  <text x="444" y="516" class="node">registry.py (SQLite WAL)</text>
+  <text x="444" y="534" class="tiny">models · state · bench_runs</text>
+  <text x="444" y="549" class="tiny">quota · external priors</text>
+  <text x="444" y="563" class="tiny">= crash-safe memory</text>
+
+  <!-- audit -->
+  <rect class="box" x="44" y="588" width="616" height="50"/>
+  <text x="58" y="610" class="node">audit.py — JSONL, append-only, every payload redacted (value scrub + sk-/Bearer/api_key regexes)</text>
+  <text x="58" y="628" class="tiny">route_plan · route_attempt_ok/failed · route_exhausted · quota_* · model_failure · bench_cell · discovery_*</text>
+
+  <!-- providers outside -->
+  <rect class="box local" x="716" y="240" width="316" height="96"/>
+  <text x="732" y="266" class="node">Ollama — 127.0.0.1:11436</text>
+  <text x="732" y="285" class="tiny">/api/tags · /api/show · /api/ps · /api/version</text>
+  <text x="732" y="301" class="tiny">/api/chat (options.num_ctx, keep_alive)</text>
+  <text x="732" y="319" class="sub">Heretic Qwen3-4B Q4_K_M · 3.06 tok/s · 4096 ctx</text>
+  <text x="732" y="333" class="tiny">unmetered · guaranteed fallback · pinned last</text>
+
+  <rect class="box accent" x="716" y="366" width="316" height="118"/>
+  <text x="732" y="392" class="node">OpenRouter</text>
+  <text x="732" y="411" class="tiny">GET /api/v1/models            (public, no quota)</text>
+  <text x="732" y="427" class="tiny">GET /models/{a}/{s}/endpoints (uptime, no quota)</text>
+  <text x="732" y="443" class="tiny">GET /api/v1/key               (free_model_daily_requests)</text>
+  <text x="732" y="459" class="tiny">POST /api/v1/chat/completions — id must end in :free</text>
+  <text x="732" y="476" class="sub">20 req/min · 50/day (1,000/day at ≥$10 purchased), global</text>
+
+  <rect class="box warn" x="716" y="510" width="316" height="96"/>
+  <text x="732" y="536" class="node">Arena (arena.ai) — outside the loop</text>
+  <text x="732" y="555" class="tiny">human battle votes + leaderboards + Agent Arena Index</text>
+  <text x="732" y="571" class="tiny">no documented public developer API · no scraping</text>
+  <text x="732" y="587" class="sub">manual scorecard JSON → arena-import → priors only</text>
+  <text x="732" y="601" class="tiny">never a measurement, never a routing backend</text>
+
+  <!-- edges -->
+  <path class="edge" d="M174 162 L174 224"/>
+  <text x="182" y="196" class="lbl">HTTP /v1</text>
+  <path class="edge" d="M224 259 L250 259"/>
+  <path class="edge" d="M403 259 L428 259"/>
+  <path class="edge" d="M545 292 L545 314"/>
+  <path class="edge" d="M428 349 L404 349"/>
+  <path class="edge" d="M252 349 L226 349" transform="translate(-0,0)"/>
+  <path class="edge" d="M174 382 L174 402"/>
+  <path class="edge" d="M224 437 L250 437"/>
+  <path class="edge" d="M403 437 L428 437"/>
+  <path class="edge" d="M545 470 L545 490"/>
+  <path class="edge" d="M359 458 L359 490" transform="scale(1,1)"/>
+  <path class="edge-red" d="M252 337 L226 337"/>
+  <text x="700" y="223" class="lbl">1 request / attempt</text>
+  <path class="edge" d="M660 349 L714 300"/>
+  <path class="edge" d="M660 340 L714 420"/>
+  <text x="672" y="430" class="lbl">free ids only</text>
+  <path class="edge-red" d="M660 520 L714 560"/>
+  <text x="622" y="556" class="lbl">never automated</text>
+
+  <!-- outcome strip -->
+  <rect class="box" x="24" y="694" width="316" height="102"/>
+  <text x="40" y="718" class="title">Failure handling</text>
+  <text x="40" y="738" class="tiny">429 → next candidate · 5xx/network → next candidate</text>
+  <text x="40" y="754" class="tiny">402/401/403 → provider disabled for the UTC day</text>
+  <text x="40" y="770" class="tiny">quota exhausted → skip remote, local still answers</text>
+  <text x="40" y="786" class="tiny">all fail → HTTP 503 + full attempt list (never silent)</text>
+
+  <rect class="box" x="356" y="694" width="316" height="102"/>
+  <text x="372" y="718" class="title">Measurements (this workspace, 2026-12-15)</text>
+  <text x="372" y="738" class="tiny">live catalogue: 469 models → 13 ":free" → 11 eligible</text>
+  <text x="372" y="754" class="tiny">2 PAID rejected (per-request pricing) · 2 unprovable</text>
+  <text x="372" y="770" class="tiny">discovery: 14 HTTP calls, 2.5 s, 0 quota spent</text>
+  <text x="372" y="786" class="tiny">tests: 76 passed offline · proxy failover demonstrated</text>
+
+  <rect class="box warn" x="688" y="694" width="344" height="102"/>
+  <text x="704" y="718" class="title">Financial invariants (code-enforced)</text>
+  <text x="704" y="738" class="tiny">no paid code path · no `models` fallback array</text>
+  <text x="704" y="754" class="tiny">UNKNOWN pricing excluded · no top-ups · no card data</text>
+  <text x="704" y="770" class="tiny">keys env-only, redacted in every log line</text>
+  <text x="704" y="786" class="tiny">$0 balance = provider-side hard cap (402, not a charge)</text>
+</svg>

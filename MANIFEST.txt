@@ -1,0 +1,67 @@
+MIRL-GG 0.1.1 - SHA-256 release manifest
+==============================================================================
+
+Files: 57   Bytes: 330,867
+
+sha256                                                               bytes  path
+------------------------------------------------------------------------------
+c57f111351e0cd73996d43ae53b7881d8cabbf1cc975b9f1abc95f9b3ceae6ad        316  .gitignore
+2a79d213f26e93972985237a44a567292922ba51c1d3c206c4c71e4c577aad07       2510  ARENA_REVIEW_BRIEF.md
+34875dba65b3de3d0d85c97337926477ad4a769ca275d6b2b6a3a0f273825eb4       5283  AUDIT_REPORT.md
+c3ceced9800d4ec31d4bba184644d8ea1135678c18098903890bf8cc2ea21682       1870  CHANGELOG.md
+2cea82317e8f819e7036f1fc7d9730574121eea4760dc0e35712777ed50e273e      45944  MIRL_ARCHITECTURE.md
+eef2d4d599b386f1f0f36bdf0977467e9369ae4f754be529df94ecb9163bc4b4       5095  README.md
+a4520d72d9976f2cdc51b54fb47f3f9b36eabbc7e73712d931dd1d734111657a       1257  SECURITY.md
+b47b8d31824bb6118b7150f66b23b5de290d9fc5e76b0d987790783bdf82873d      11958  config/bench_tasks.json
+527ce8ff7941cfdca723666108d00a6beaa161af1c6f423932e52e8c8e00dfd8      10157  docs/diagrams.svg
+8d612c648924874fc601efd5621ae0604337a0789b39140dc425098795f280bf        366  mirl/__init__.py
+7bad2d6d481f968298f40d333a6d36bc098ea396e7d2138a198eb7a08b62f183        159  mirl/__main__.py
+52482acf8450fb1e9c62bc9f220534df7e5f99b479fdaefe22175626e0b6b8c2       1639  mirl/audit.py
+1d00d0792c936cd7956e6e766480e8fad8ff844cec88cd189728cfd1e2833e98         47  mirl/bench/__init__.py
+54854c97ea968ea045c30dfbb20fc6e495df81c9dddd9369abaf7db99c5b477d       9067  mirl/bench/graders.py
+9346df7161cc8d5401dcba8f3323b2cf0b25b63d41ae85d2675d2997c81d9411      10611  mirl/bench/runner.py
+25e54bbab10eff19a96782d4434c69d042470b86010a954ee3b2dceb9dccb476       7568  mirl/bench/score.py
+1e7d912d0dd6c77b33ee1fab0617aadf2f1445fffd5be77a6ba3a5cc6d911b95       2422  mirl/bench/tasks.py
+8ebc1df583c0121e74fc31d75bb9260e33a13e0b22f3c98b59302df2a03b692b       6115  mirl/classify.py
+26face5166fd9cc5538da6801de95f590354dcd30638be35d539bdf1abca669a      20533  mirl/cli.py
+94b872ad3b622d89d101be5e37cef831ceeab4661786eb948117abf127672766       7027  mirl/config.py
+9a35c1c4e8979fc71943e457b46f418fc4b52dabcabac6bb405928def335cc21       7198  mirl/discovery.py
+8c883ceee5092df709a9cb0faff7aaaa17382e2d4cefb652865e7fc005fac027       6049  mirl/eligibility.py
+c3c9e77b61f4f537d2e1d7159dce881943246c4900e228a654a6e23a97656ffb       2123  mirl/errors.py
+1594c6d0927eef91a0ac5421cbad7c29c5b7cf1153e9632f54d1adf9ece1f5eb       5727  mirl/failover.py
+6ee6c02323c42420f9c664c643886198dd25ac29c368122deab7d0288c6ff294       4763  mirl/health.py
+042eac6ea2dac9ab16bde519d5ba8cc28cecfa3ee1f4ff267f990492ed73e74f       1068  mirl/providers/__init__.py
+051e91d09cca712812463d1f088e8e6b3970a302abe034fcce9c2659548344bb       3502  mirl/providers/base.py
+8eac5d320065e19b14449bb4152fd2d0d5511e21e5921c0b1fc879cda15d8556       6718  mirl/providers/ollama.py
+7afe921c6a2daf09d51b1b9d26704e3ec9548691504aa1e46e2592be7d353a16      12959  mirl/providers/openrouter.py
+031cd7774134a9b2025c96ab03bf0584520869775a87f249d8671cb9bc4e89b1      13726  mirl/proxy.py
+bf05bdf96081b31436621c1268299a5b6ff22cd1f6808a0ea036f01d3c6892e8       8179  mirl/quota.py
+158992a12d8da1d85d735e40e1126063a3b2a7ae36ac52ef0fc3db693742baab      16127  mirl/registry.py
+676869d06efa9865ea442bc3162d94a3b508dbcccbb42e90d7fbe490763a0b06       1022  mirl/reporting.py
+d98f1c90294aa802f1b10fe4b4aaeaa4669636384ec3375d0e00f7a43f202137       5862  mirl/router.py
+61cf4ef40eae462740b99aa6b658da983d4c8c58313b6b35ca9f123fb558c886       3664  mirl/system.py
+5f396c33bb2cf4623099422980ebfcfe4e41181f0f0e49e0011655d494714117       5588  mirl/util.py
+32b676d72174ca35731d5cbbeb02838969778f045281a9d92adb92f83c3f4131        692  pyproject.toml
+80c859e7daabd038dd2a3a4618670fb10c89d7043159852d1f141e6dac3ec966       3613  scripts/daily-maintenance.ps1
+2433fd2f1a89325d1d660ac21f8253e59ba6e94df00552acb733fb20693cb236       3448  scripts/install.ps1
+f84e50892157c1f718c9b388fce3e55f1a26650f58772a4bb48e2568f9e99d03       1068  scripts/point-hermes-at-mirl.ps1
+b5ab3789db457e110136b56f60c1f0e4491b282e66942891d56dc801f7b4628d       2121  scripts/register-maintenance-task.ps1
+a5cdb83558548a0c0aaedce2f57f206c7a7e18e3fc50380b862b15955008ec6e       4603  scripts/rollback.ps1
+cc80d1fd179db0191e846a459b869fea477fd317c120a8de596b1eb5543cef00       1714  scripts/smoke-test.ps1
+4400a5f40c89796a89133e1b04253a17423c0ee391ae2037972aeb76e6975c3d       1845  scripts/start-mirl.ps1
+b8725e6fbc43d083768f9e7e5ddede348dba609041913399d1c40f9e12b49449       4359  tests/helpers.py
+5644142e3408322f23c43f8e760be8f5eb6ae675b6b4961221f32e909ce42d22       3151  tests/test_discovery.py
+64841eaefbe67d4b61e2784ddbd025636590aaa374ae4461504dd6cdfecc4f07       5163  tests/test_eligibility.py
+384cc442d060672ce5bd541f3d416b314852f11fa4f1baf3481bb4868f2d17fd       3769  tests/test_graders.py
+09e55826b0a0b468ba70cd0ae76f28109210d5a995f514d199c3b8457841889f       6416  tests/test_proxy.py
+8d8941304bd45930e5fe25a9315c0c10314fa274112e342d6b4427f0a51fb816       5189  tests/test_quota.py
+68bd2736cd6d6fb200516c65f836442e8f1f7acc59e94f8dd4d1344b29b127a0       4259  tests/test_registry_recovery.py
+49751525c54f58324a455ed3b5ce6abee69eb1c10983d9cbc92b3c9bdbf9fb34       6120  tests/test_router_failover.py
+bc15346c8bc15591a982668dad531d1b2eee8d828c3918f2b74f55d178b7dc9f       4825  tests/test_score.py
+2eff50c28e536853eaff900b6353dc2c1301fae2da220df70b230e6654a801e2       8247  tests/test_security.py
+6eccb9089b33c6c2c1e927b5fd292632fe7c88f2edc74b39d227724bc68714d0       1585  tools/build_manifest.py
+1f767185d1ecb543be2d4330ad6aa92e8334574d70df095091b73754fb1de31b       3215  tools/stub_ollama.py
+6a90b7cd720ef5d46abe8060083ba8852e486ef516e9f6693e59a898cfb83160       1246  tools/verify_manifest.py
+
+Excluded by design: MANIFEST.txt (self-reference), runtime state,
+cache directories, bytecode, databases, logs, archives, virtualenvs, secrets.

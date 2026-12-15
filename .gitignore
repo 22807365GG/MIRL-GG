@@ -1,0 +1,35 @@
+# MIRL runtime state — never commit
+var/
+demo/
+*.db
+*.db-wal
+*.db-shm
+logs/
+raw/
+backups/
+reports/
+state.json
+
+# secrets
+.env
+.env.*
+*.key
+*.pem
+secrets.json
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# local runtime state
+MIRL_HOME/
+*.sqlite
+*.sqlite3
+*.log
+.env.local
